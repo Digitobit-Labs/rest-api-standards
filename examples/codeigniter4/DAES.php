@@ -66,19 +66,19 @@ class DAES extends BaseConfig
     {
         if ($this->pagination['defaultPageSize'] < 1
             || $this->pagination['maxPageSize'] < $this->pagination['defaultPageSize']) {
-            throw new \\RuntimeException('Invalid DAES pagination configuration.');
+            throw new \RuntimeException('Invalid DAES pagination configuration.');
         }
 
         if ($this->rateLimit['defaultRequests'] < 1 || $this->rateLimit['windowSeconds'] < 1) {
-            throw new \\RuntimeException('Invalid DAES rate-limit configuration.');
+            throw new \RuntimeException('Invalid DAES rate-limit configuration.');
         }
 
         if ($this->cors['allowCredentials'] && in_array('*', $this->cors['allowedOrigins'], true)) {
-            throw new \\RuntimeException('Credentialed CORS cannot use wildcard origins.');
+            throw new \RuntimeException('Credentialed CORS cannot use wildcard origins.');
         }
 
         if ($this->environment === 'production' && $this->debug) {
-            throw new \\RuntimeException('APP_DEBUG must be false in production.');
+            throw new \RuntimeException('APP_DEBUG must be false in production.');
         }
     }
 }
