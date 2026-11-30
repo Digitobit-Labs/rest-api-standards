@@ -1,0 +1,71 @@
+app:
+  environment: development # development | test | staging | production
+  debug: false
+  base_url: http://localhost:8000
+  timezone: UTC
+
+api:
+  prefix: /api
+  version: v1
+  request_timeout_ms: 15000
+  max_request_bytes: 1048576
+
+cors:
+  enabled: true
+  allowed_origins:
+    - http://localhost:3000
+  allowed_methods: [GET, POST, PUT, PATCH, DELETE, OPTIONS]
+  allowed_headers: [Authorization, Content-Type, Accept, X-Request-ID]
+  exposed_headers: [X-Request-ID, Retry-After]
+  allow_credentials: false
+  max_age_seconds: 600
+
+authentication:
+  enabled: true
+  issuer: CHANGE_ME
+  audience: CHANGE_ME
+  jwks_url: https://auth.example.invalid/.well-known/jwks.json
+  access_token_ttl_seconds: 900
+  clock_tolerance_seconds: 60
+  allowed_algorithms: [RS256]
+
+authorization:
+  default_policy: deny
+  tenant_isolation_required: true
+
+rate_limiting:
+  enabled: true
+  storage: redis
+  default_requests: 120
+  window_seconds: 60
+  authentication_requests: 10
+  backend_failure_mode: fail-closed-for-sensitive-routes
+
+pagination:
+  default_page_size: 20
+  max_page_size: 100
+
+uploads:
+  max_file_bytes: 10485760
+  allowed_mime_types: [image/jpeg, image/png, application/pdf]
+  storage_driver: private
+
+database:
+  url: ${DATABASE_URL}
+  connection_timeout_ms: 5000
+  pool_max: 10
+
+cache:
+  driver: redis
+  url: ${REDIS_URL}
+  default_ttl_seconds: 300
+
+observability:
+  request_id_header: X-Request-ID
+  tracing_enabled: true
+  metrics_enabled: true
+
+logging:
+  level: info
+  format: json
+  redact_fields: [authorization, cookie, password, token, secret, api_key]
